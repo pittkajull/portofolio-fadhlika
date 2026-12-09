@@ -2,14 +2,14 @@ import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowDown, ArrowUpRight, Check, Mail, MapPin, Menu, Phone, X, Zap } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Check, Copy, Instagram, Mail, MapPin, Menu, Phone, X, Zap } from 'lucide-react'
 import './style.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const email = 'fadhlikaardiansyah312@gmail.com'
 const phone = '+6281927134718'
-const emailLink = `mailto:${email}?subject=Lamaran%20Teknisi%20EV%20Charging`
+const instagram = 'https://www.instagram.com/fadliash_/'
 const skills = [
   ['Penerapan K3 di tempat kerja', 'Bekerja aman di panel bertegangan, area parkir, dan lokasi instalasi.'],
   ['Pengukuran listrik dan elektronik', 'Memeriksa tegangan, arus, dan kondisi sirkuit sebelum dan sesudah pemasangan.'],
@@ -35,6 +35,7 @@ function Heading({ note, title, children }) {
 function App() {
   const root = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [copied, setCopied] = useState(false)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = gsap.context(() => {
@@ -47,18 +48,39 @@ function App() {
     return () => ctx.revert()
   }, [])
   const closeMenu = () => setMenuOpen(false)
+  const copyEmail = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email)
+      } else {
+        const input = document.createElement('textarea')
+        input.value = email
+        input.style.position = 'fixed'
+        input.style.opacity = '0'
+        document.body.appendChild(input)
+        input.select()
+        const success = document.execCommand('copy')
+        input.remove()
+        if (!success) throw new Error('Gagal menyalin email')
+      }
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2500)
+    } catch {
+      setCopied(false)
+    }
+  }
 
   return <div ref={root}>
     <header className="site-header"><div className="shell header-inner">
       <a className="wordmark" href="#atas" onClick={closeMenu}>fadhlika<span>✳</span></a>
       <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Navigasi utama"><a href="#tentang" onClick={closeMenu}>Tentang</a><a href="#keahlian" onClick={closeMenu}>Keahlian</a><a href="#sertifikasi" onClick={closeMenu}>Sertifikasi</a><a href="#praktik" onClick={closeMenu}>Praktik</a><a href="#kontak" onClick={closeMenu}>Kontak</a></nav>
-      <a className="header-email" href={emailLink}>Kirim email <ArrowUpRight size={17} /></a>
+      <a className="header-email" href="#kontak">Kirim email <ArrowUpRight size={17} /></a>
       <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
     </div></header>
 
     <main>
       <section className="hero graph-paper" id="atas"><div className="shell hero-layout">
-        <div className="hero-intro"><span className="hand-note hello">halo, kenalan yuk! <span aria-hidden="true">↘</span></span><p className="overline">PORTOFOLIO / TEKNISI KELISTRIKAN</p><h1>Fadhlika<br/><span>Ardiansyah</span><i aria-hidden="true">✳</i></h1><p className="hero-lead">Teknisi kelistrikan pemula yang baru lulus pelatihan kendali motor industri Kemnaker, siap bertumbuh sebagai teknisi instalasi dan perawatan EV charging.</p><div className="hero-actions"><a className="primary-link" href={emailLink}>Mari terhubung <ArrowUpRight size={19}/></a><a className="text-link" href="#tentang">Lihat portofolio <ArrowDown size={17}/></a></div><p className="hero-location"><MapPin size={16}/> Serang, Banten <span>·</span> Siap ditempatkan</p></div>
+        <div className="hero-intro"><span className="hand-note hello">halo, kenalan yuk! <span aria-hidden="true">↘</span></span><p className="overline">PORTOFOLIO / TEKNISI KELISTRIKAN</p><h1>Fadhlika<br/><span>Ardiansyah</span><i aria-hidden="true">✳</i></h1><p className="hero-lead">Teknisi kelistrikan pemula yang baru lulus pelatihan kendali motor industri Kemnaker, siap bertumbuh sebagai teknisi instalasi dan perawatan EV charging.</p><div className="hero-actions"><a className="primary-link" href="#kontak">Mari terhubung <ArrowUpRight size={19}/></a><a className="text-link" href="#tentang">Lihat portofolio <ArrowDown size={17}/></a></div><p className="hero-location"><MapPin size={16}/> Serang, Banten <span>·</span> Siap ditempatkan</p></div>
         <div className="hero-collage" aria-label="Foto dan catatan profil Fadhlika"><div className="blue-paper" aria-hidden="true"><span>EV CHARGING</span><Zap size={42} strokeWidth={1.5}/><small>instalasi / perawatan</small></div><figure className="portrait-paper"><img src="/images/profile-1.jpg" alt="Fadhlika Ardiansyah mengenakan polo putih"/><figcaption>Fadhlika Ardiansyah <span>2026</span></figcaption></figure><div className="sticky-note"><span className="tape" aria-hidden="true"/>180 jam<br/><small>pelatihan kelistrikan</small></div><span className="doodle-star" aria-hidden="true">✳</span></div>
       </div><div className="hero-edge shell"><span>catatan seorang calon teknisi EV</span><span>↓ scroll untuk membaca</span></div></section>
 
@@ -77,7 +99,7 @@ function App() {
       <section className="learning section shell"><Heading note="07 / langkah berikutnya" title={<>Masih banyak yang <em>ingin dipelajari.</em></>}>Saya tahu charger kendaraan listrik punya hal khusus di luar materi pelatihan. Jika diterima, saya siap mempelajari hal berikut sambil dibimbing teknisi senior.</Heading><ol className="learning-list reveal"><li>Jenis charger (AC dan DC fast charging), konektor, dan protokol komunikasinya</li><li>Standar dan peraturan pemasangan SPKLU yang berlaku di Indonesia</li><li>Pemeriksaan pembumian, proteksi arus bocor, dan commissioning unit charger</li><li>Pemantauan dan diagnosis gangguan lewat sistem manajemen charger</li></ol></section>
     </main>
 
-    <footer id="kontak" className="footer graph-paper"><div className="shell footer-layout"><div><span className="hand-note">terima kasih sudah mampir!</span><h2>Mari <em>berbicara.</em></h2><p>Berdomisili di Serang, Banten. Siap ditempatkan dan mengikuti pelatihan internal perusahaan.</p><a className="primary-link" href={emailLink}>Hubungi saya <ArrowUpRight size={19}/></a></div><div className="contact-note"><span className="tape" aria-hidden="true"/><span className="overline">KONTAK</span><a href={`mailto:${email}`}><Mail size={19}/>{email}</a><a href={`tel:${phone}`}><Phone size={19}/>+62 819-2713-4718</a><span className="contact-location"><MapPin size={19}/>Serang, Banten</span></div></div><div className="footer-bottom shell"><span>© 2026 Fadhlika Ardiansyah</span><a href="#atas">Kembali ke atas ↑</a></div></footer>
+    <footer id="kontak" className="footer graph-paper"><div className="shell footer-layout"><div><span className="hand-note">terima kasih sudah mampir!</span><h2>Mari <em>berbicara.</em></h2><p>Berdomisili di Serang, Banten. Siap ditempatkan dan mengikuti pelatihan internal perusahaan.</p><a className="primary-link" href="#detail-kontak">Hubungi saya <ArrowUpRight size={19}/></a></div><div className="contact-note" id="detail-kontak"><span className="tape" aria-hidden="true"/><span className="overline">KONTAK</span><button type="button" className="contact-copy" onClick={copyEmail} aria-label={copied ? 'Email berhasil disalin' : `Salin alamat email ${email}`}><Mail size={19}/><span>{email}</span>{copied ? <Check size={17}/> : <Copy size={17}/>}</button><span className="copy-feedback" role="status" aria-live="polite">{copied ? 'Email tersalin — tempel di aplikasi emailmu' : 'Klik alamat email untuk menyalin'}</span><a href={`tel:${phone}`}><Phone size={19}/>+62 819-2713-4718</a><a href={instagram} target="_blank" rel="noopener noreferrer"><Instagram size={19}/>@fadliash_<ArrowUpRight size={16}/></a><span className="contact-location"><MapPin size={19}/>Serang, Banten</span></div></div><div className="footer-bottom shell"><span>© 2026 Fadhlika Ardiansyah</span><a href="#atas">Kembali ke atas ↑</a></div></footer>
   </div>
 }
 
