@@ -70,9 +70,50 @@ export default function App() {
       gsap.utils.toArray('.reveal').forEach((element) => {
         gsap.from(element, { opacity: 0, y: 18, duration: .65, ease: 'power2.out', scrollTrigger: { trigger: element, start: 'top 96%', once: true } });
       });
+      gsap.fromTo('.learning-list', { '--list-progress': '0%' }, { '--list-progress': '100%', ease: 'none', scrollTrigger: { trigger: '.learning-list', start: 'top 80%', end: 'bottom 55%', scrub: true } });
     }, root);
     return () => ctx.revert();
   }, []);
+  useEffect(() => {
+    const header = document.querySelector('.site-header')
+    const links = [...document.querySelectorAll('.nav a')]
+    const sections = links.map(link => document.querySelector(link.getAttribute('href')))
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const pageHeight = document.documentElement.scrollHeight - window.innerHeight
+      header.style.setProperty('--page-progress', `${pageHeight > 0 ? window.scrollY / pageHeight * 100 : 0}%`)
+      const position = window.scrollY + window.innerHeight * .4
+      let active = -1
+      sections.forEach((section, index) => { if (section && section.offsetTop <= position) active = index })
+      links.forEach((link, index) => {
+        if (index === active) link.setAttribute('aria-current', 'location')
+        else link.removeAttribute('aria-current')
+      })
+    }
+    const queue = () => { if (!frame) frame = window.requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', queue, { passive: true })
+    window.addEventListener('resize', queue)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', queue)
+      window.removeEventListener('resize', queue)
+    }
+  }, [])
+  const moveHero = event => {
+    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width - .5
+    const y = (event.clientY - bounds.top) / bounds.height - .5
+    event.currentTarget.style.setProperty('--portrait-x', `${(x * 18).toFixed(1)}px`)
+    event.currentTarget.style.setProperty('--portrait-y', `${(y * 14).toFixed(1)}px`)
+    event.currentTarget.style.setProperty('--note-x', `${(-x * 24).toFixed(1)}px`)
+    event.currentTarget.style.setProperty('--note-y', `${(-y * 20).toFixed(1)}px`)
+  }
+  const resetHero = event => {
+    for (const key of ['--portrait-x', '--portrait-y', '--note-x', '--note-y']) event.currentTarget.style.setProperty(key, '0px')
+  }
   const closeMenu = () => setMenuOpen(false);
   const copyEmail = async () => {
     try {
@@ -107,7 +148,7 @@ export default function App() {
     <main>
       <section className="hero graph-paper" id="atas"><div className="shell hero-layout">
         <div className="hero-intro"><span className="hand-note hello">{t.hello} <span aria-hidden="true">↘</span></span><p className="overline">{t.role}</p><h1><SplitText text="Fadhlika" tag="span" className="hero-first" trigger="load" splitType="chars" textAlign="left" delay={45} duration={0.65} /><br /><span className="surname"><SplitText text="Ardiansyah" tag="span" trigger="load" splitType="chars" textAlign="left" delay={45} duration={0.65} /></span><i aria-hidden="true">✳</i></h1><p className="hero-lead">{t.lead}</p><div className="hero-actions"><a className="primary-link" href="#kontak">{t.connect} <ArrowUpRight size={19} /></a><a className="text-link" href="#tentang">{t.view} <ArrowDown size={17} /></a></div><p className="hero-location"><MapPin size={16} /> Serang, Banten <span>·</span> {t.available}</p></div>
-        <div className="hero-collage" aria-label={t.collage}><div className="blue-paper" aria-hidden="true"><span>EV CHARGING</span><Zap size={42} strokeWidth={1.5} /><small>{t.installation}</small></div><figure className="portrait-paper"><img src="/images/profile-1.jpg" alt={t.photoWhite} /><figcaption>Fadhlika Ardiansyah <span>2026</span></figcaption></figure><div className="sticky-note"><span className="tape" aria-hidden="true" />{t.hours}<br /><small>{t.training}</small></div><span className="doodle-star" aria-hidden="true">✳</span></div>
+        <div className="hero-collage" aria-label={t.collage} onPointerMove={moveHero} onPointerLeave={resetHero}><div className="blue-paper" aria-hidden="true"><span>EV CHARGING</span><Zap size={42} strokeWidth={1.5} /><small>{t.installation}</small></div><figure className="portrait-paper"><img src="/images/profile-1.jpg" alt={t.photoWhite} /><figcaption>Fadhlika Ardiansyah <span>2026</span></figcaption></figure><div className="sticky-note"><span className="tape" aria-hidden="true" />{t.hours}<br /><small>{t.training}</small></div><span className="doodle-star" aria-hidden="true">✳</span></div>
       </div><div className="hero-edge shell"><span>{t.heroNote}</span><span>{t.scroll}</span></div></section>
 
       <section id="tentang" className="about section shell"><Heading note={t.aboutNote} title={<>{t.aboutTitle[0]}<em>{t.aboutTitle[1]}</em></>} /><div className="about-layout"><div className="about-picture reveal"><span className="photo-tape" aria-hidden="true" /><img src="/images/profile-2.jpg" alt={t.photoDark} /><span className="picture-caption">Fadhlika / Serang, Banten</span></div><div className="about-content reveal"><p className="about-main">{t.aboutMainBefore}<mark>{t.aboutMainMark}</mark>{t.aboutMainAfter}</p><p>{t.aboutBody}</p><dl className="facts"><div><dt>{t.facts[0][0]}</dt><dd>{t.facts[0][1]}</dd></div><div><dt>{t.facts[1][0]}</dt><dd>{t.facts[1][1]}</dd></div><div><dt>{t.facts[2][0]}</dt><dd>{t.facts[2][1]}</dd></div></dl></div></div></section>

@@ -29,6 +29,7 @@ npm run preview
 
 Animasi masuk dinonaktifkan secara otomatis jika pengunjung memilih *reduced motion* di perangkatnya.
 Pemilih bahasa **ID / EN** berada di header. Pilihan Inggris dapat dibagikan lewat `?lang=en` dan diingat pada kunjungan berikutnya. Kartu di bagian Praktik bergerak mengikuti kursor dan bisa disematkan dengan klik atau sentuhan.
+Kolase hero merespons pointer, header menunjukkan progres baca dan bagian aktif, sementara baris keahlian, sertifikat, dan catatan kualitas kerja merespons hover dengan gerakan yang berbeda. Garis di daftar langkah berikutnya terisi mengikuti scroll. Preferensi *reduced motion* tetap dihormati.
 
 ## Publikasi di Vercel
 
