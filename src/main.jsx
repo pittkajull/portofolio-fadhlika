@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowDown, ArrowUpRight, Check, Copy, Instagram, Mail, MapPin, Menu, Phone, X, Zap } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Check, Copy, Instagram, Linkedin, Mail, MapPin, Menu, Phone, X, Zap } from 'lucide-react'
 import './style.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger)
 const email = 'fadhlikaardiansyah312@gmail.com'
 const phone = '+6281927134718'
 const instagram = 'https://www.instagram.com/fadliash_/'
+const linkedin = 'https://www.linkedin.com/in/fadhlika-ardiansyah-9a88b9326/'
 const skills = [
   ['Penerapan K3 di tempat kerja', 'Bekerja aman di panel bertegangan, area parkir, dan lokasi instalasi.'],
   ['Pengukuran listrik dan elektronik', 'Memeriksa tegangan, arus, dan kondisi sirkuit sebelum dan sesudah pemasangan.'],
@@ -99,7 +100,7 @@ function App() {
       <section className="learning section shell"><Heading note="07 / langkah berikutnya" title={<>Masih banyak yang <em>ingin dipelajari.</em></>}>Saya tahu charger kendaraan listrik punya hal khusus di luar materi pelatihan. Jika diterima, saya siap mempelajari hal berikut sambil dibimbing teknisi senior.</Heading><ol className="learning-list reveal"><li>Jenis charger (AC dan DC fast charging), konektor, dan protokol komunikasinya</li><li>Standar dan peraturan pemasangan SPKLU yang berlaku di Indonesia</li><li>Pemeriksaan pembumian, proteksi arus bocor, dan commissioning unit charger</li><li>Pemantauan dan diagnosis gangguan lewat sistem manajemen charger</li></ol></section>
     </main>
 
-    <footer id="kontak" className="footer graph-paper"><div className="shell footer-layout"><div><span className="hand-note">terima kasih sudah mampir!</span><h2>Mari <em>berbicara.</em></h2><p>Berdomisili di Serang, Banten. Siap ditempatkan dan mengikuti pelatihan internal perusahaan.</p><a className="primary-link" href="#detail-kontak">Hubungi saya <ArrowUpRight size={19}/></a></div><div className="contact-note" id="detail-kontak"><span className="tape" aria-hidden="true"/><span className="overline">KONTAK</span><button type="button" className="contact-copy" onClick={copyEmail} aria-label={copied ? 'Email berhasil disalin' : `Salin alamat email ${email}`}><Mail size={19}/><span>{email}</span>{copied ? <Check size={17}/> : <Copy size={17}/>}</button><span className="copy-feedback" role="status" aria-live="polite">{copied ? 'Email tersalin — tempel di aplikasi emailmu' : 'Klik alamat email untuk menyalin'}</span><a href={`tel:${phone}`}><Phone size={19}/>+62 819-2713-4718</a><a href={instagram} target="_blank" rel="noopener noreferrer"><Instagram size={19}/>@fadliash_<ArrowUpRight size={16}/></a><span className="contact-location"><MapPin size={19}/>Serang, Banten</span></div></div><div className="footer-bottom shell"><span>© 2026 Fadhlika Ardiansyah</span><a href="#atas">Kembali ke atas ↑</a></div></footer>
+    <footer id="kontak" className="footer graph-paper"><div className="shell footer-layout"><div><span className="hand-note">terima kasih sudah mampir!</span><h2>Mari <em>berbicara.</em></h2><p>Berdomisili di Serang, Banten. Siap ditempatkan dan mengikuti pelatihan internal perusahaan.</p><a className="primary-link" href="#detail-kontak">Hubungi saya <ArrowUpRight size={19}/></a></div><div className="contact-note" id="detail-kontak"><span className="tape" aria-hidden="true"/><span className="overline">KONTAK</span><button type="button" className="contact-copy" onClick={copyEmail} aria-label={copied ? 'Email berhasil disalin' : `Salin alamat email ${email}`}><Mail size={19}/><span>{email}</span>{copied ? <Check size={17}/> : <Copy size={17}/>}</button><span className="copy-feedback" role="status" aria-live="polite">{copied ? 'Email tersalin — tempel di aplikasi emailmu' : 'Klik alamat email untuk menyalin'}</span><a href={`tel:${phone}`}><Phone size={19}/>+62 819-2713-4718</a><a href={instagram} target="_blank" rel="noopener noreferrer"><Instagram size={19}/>@fadliash_<ArrowUpRight size={16}/></a><a href={linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={19}/>Fadhlika Ardiansyah<ArrowUpRight size={16}/></a><span className="contact-location"><MapPin size={19}/>Serang, Banten</span></div></div><div className="footer-bottom shell"><span>© 2026 Fadhlika Ardiansyah</span><a href="#atas">Kembali ke atas ↑</a></div></footer>
   </div>
 }
 
