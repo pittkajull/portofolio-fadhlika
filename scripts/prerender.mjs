@@ -19,7 +19,7 @@ try {
   await server.close()
 }
 
-const rawSite = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL
+const rawSite = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VITE_VERCEL_PROJECT_PRODUCTION_URL
 let siteUrl
 if (rawSite) {
   const parsed = new URL(rawSite.startsWith('http') ? rawSite : `https://${rawSite}`)
@@ -52,7 +52,7 @@ if (siteUrl) {
   head.push(`<meta property="og:image" content="${siteUrl}images/profile-1.jpg" />`)
   head.push(`<meta name="twitter:image" content="${siteUrl}images/profile-1.jpg" />`)
 }
-if (process.env.VERCEL_ENV === 'preview') {
+if ((process.env.VERCEL_ENV || process.env.VITE_VERCEL_ENV) === 'preview') {
   head.push('<meta name="robots" content="noindex, nofollow" />')
 }
 

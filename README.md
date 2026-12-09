@@ -34,7 +34,7 @@ Kolase hero merespons pointer, header menunjukkan progres baca dan bagian aktif,
 ## Publikasi di Vercel
 
 1. Impor repository GitHub ini ke Vercel. Pilih preset **Vite**, build command `npm run build`, dan output directory `dist`.
-2. Di pengaturan **Environment Variables**, aktifkan **Enable access to System Environment Variables**. Build memakai `VERCEL_PROJECT_PRODUCTION_URL` untuk canonical URL, Open Graph, dan sitemap. Jika memakai domain sendiri, set `SITE_URL` ke URL produksi HTTPS untuk menimpanya.
+2. Build memakai URL produksi bawaan Vercel untuk canonical URL, Open Graph, dan sitemap. Jika memakai domain sendiri, set `SITE_URL` ke URL produksi HTTPS untuk menimpanya.
 3. Setelah tayang, periksa `/robots.txt` dan `/sitemap.xml` pada domain produksi. Tambahkan domain ke Google Search Console dan kirim `sitemap.xml` melalui laporan **Sitemaps**.
 4. Cantumkan URL portofolio yang sudah tayang di profil LinkedIn dan Instagram agar mudah ditemukan dari profil Fadhlika.
 
