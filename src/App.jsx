@@ -15,11 +15,31 @@ function Heading({ note, title, children }) {
   return <div className="section-heading reveal"><span className="hand-note">{note}</span><h2>{title}</h2>{children && <p>{children}</p>}</div>;
 }
 
+function PracticeCard({ children, yellow = false, pinned, onToggle, hint }) {
+  const card = useRef(null)
+  const move = event => {
+    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const bounds = card.current.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width - .5
+    const y = (event.clientY - bounds.top) / bounds.height - .5
+    card.current.style.setProperty('--tilt-x', `${(-y * 7).toFixed(2)}deg`)
+    card.current.style.setProperty('--tilt-y', `${(x * 7).toFixed(2)}deg`)
+    card.current.style.setProperty('--pointer-x', `${((x + .5) * 100).toFixed(1)}%`)
+    card.current.style.setProperty('--pointer-y', `${((y + .5) * 100).toFixed(1)}%`)
+  }
+  const reset = () => {
+    card.current.style.setProperty('--tilt-x', '0deg')
+    card.current.style.setProperty('--tilt-y', '0deg')
+  }
+  return <div className="practice-card-shell reveal"><article ref={card} className={`practice-note${yellow ? ' yellow' : ''}${pinned ? ' is-pinned' : ''}`} role="button" tabIndex={0} aria-pressed={pinned} aria-label={hint} onPointerMove={move} onPointerLeave={reset} onClick={onToggle} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onToggle() } }}><span className="practice-pin" aria-hidden="true"/><span className="practice-corner" aria-hidden="true"/>{children}<span className="practice-hint">{hint} <ArrowUpRight size={15}/></span></article></div>
+}
+
 export default function App() {
   const root = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [language, setLanguage] = useState('id');
+  const [pinnedCard, setPinnedCard] = useState(null);
   const t = content[language];
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get('lang') || window.localStorage.getItem('portfolio-language');
@@ -96,7 +116,7 @@ export default function App() {
 
       <section id="sertifikasi" className="certification section shell"><Heading note={t.certNote} title={<>{t.certTitle[0]}<em>{t.certTitle[1]}</em></>} /><div className="certificate reveal"><div className="certificate-top"><div><span className="overline">{t.certOrg}</span><h3>{t.certName}</h3><p>{t.certDate}</p><small>{t.certNumber}</small></div><div className="cert-stamp" aria-label={t.certAria}><Check size={27} /><strong>5 UNIT</strong><span>{t.passed}</span></div></div><div className="unit-list"><h4>{t.unitTitle}</h4>{t.units.map(([code, label]) => <div className="unit-row" key={code}><code>{code}</code><span>{label}</span></div>)}</div></div></section>
 
-      <section id="praktik" className="practice section graph-paper"><div className="shell"><Heading note={t.practiceNote} title={<>{t.practiceTitle[0]}<em>{t.practiceTitle[1]}</em></>}>{t.practiceIntro}</Heading><div className="practice-layout"><article className="practice-note reveal"><span className="paper-clip" aria-hidden="true"/><span className="overline">{t.practiceLabel} 01</span><h3>{t.circuitTitle}</h3><div className="practice-items">{t.circuits.map(([title, flow, description], index) => <details className="practice-item" key={index}><summary>{title}<span className="practice-toggle" aria-hidden="true">+</span></summary><div className="practice-detail"><span className="practice-flow">{flow}</span><p>{description}</p></div></details>)}</div></article><article className="practice-note yellow reveal"><span className="overline">{t.practiceLabel} 02</span><h3>{t.panelTitle}</h3><div className="practice-items">{t.panel.map(([title, description], index) => <details className="practice-item" key={index}><summary>{title}<span className="practice-toggle" aria-hidden="true">+</span></summary><div className="practice-detail"><p>{description}</p></div></details>)}</div></article></div></div></section>
+      <section id="praktik" className="practice section graph-paper"><div className="shell"><Heading note={t.practiceNote} title={<>{t.practiceTitle[0]}<em>{t.practiceTitle[1]}</em></>}>{t.practiceIntro}</Heading><div className="practice-layout"><PracticeCard pinned={pinnedCard === 0} onToggle={() => setPinnedCard(pinnedCard === 0 ? null : 0)} hint={pinnedCard === 0 ? t.unpinHint : t.pinHint}><span className="paper-clip" aria-hidden="true"/><span className="overline">{t.practiceLabel} 01</span><h3>{t.circuitTitle}</h3><ul>{t.circuits.map(([title]) => <li key={title}>{title}</li>)}</ul></PracticeCard><PracticeCard yellow pinned={pinnedCard === 1} onToggle={() => setPinnedCard(pinnedCard === 1 ? null : 1)} hint={pinnedCard === 1 ? t.unpinHint : t.pinHint}><span className="overline">{t.practiceLabel} 02</span><h3>{t.panelTitle}</h3><ul>{t.panel.map(([title]) => <li key={title}>{title}</li>)}</ul></PracticeCard></div></div></section>
 
       <section className="work section shell"><Heading note={t.workNote} title={<>{t.workTitle[0]}<em>{t.workTitle[1]}</em></>} /><div className="work-layout reveal"><div className="work-date"><span>2026</span><small>PT Idola Cahaya Semesta</small></div><div className="work-content"><h3>Store Associate / Merchandiser <span>{t.partTime}</span></h3><ul><li>{t.workPoints[0]}</li><li>{t.workPoints[1]}</li><li>{t.workPoints[2]}</li></ul></div></div></section>
 

@@ -28,7 +28,7 @@ npm run preview
 - `scripts/prerender.mjs`: mengisi HTML dengan konten dan menghasilkan metadata SEO, `robots.txt`, serta sitemap jika URL produksi tersedia.
 
 Animasi masuk dinonaktifkan secara otomatis jika pengunjung memilih *reduced motion* di perangkatnya.
-Pemilih bahasa **ID / EN** berada di header. Pilihan Inggris dapat dibagikan lewat `?lang=en` dan diingat pada kunjungan berikutnya. Kartu di bagian Praktik dapat dibuka untuk melihat alur dan penjelasan singkat.
+Pemilih bahasa **ID / EN** berada di header. Pilihan Inggris dapat dibagikan lewat `?lang=en` dan diingat pada kunjungan berikutnya. Kartu di bagian Praktik bergerak mengikuti kursor dan bisa disematkan dengan klik atau sentuhan.
 
 ## Publikasi di Vercel
 
