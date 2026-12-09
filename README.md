@@ -1,6 +1,6 @@
 # Portofolio Fadhlika Ardiansyah
 
-Portofolio teknisi kelistrikan dan calon teknisi infrastruktur EV charging. Dibangun dengan React, Vite, GSAP ScrollTrigger, dan Lucide React. Konten dari versi HTML awal dipertahankan dan disusun ulang dalam antarmuka responsif.
+Portofolio teknisi kelistrikan dan calon teknisi infrastruktur EV charging. Dibangun dengan React, Vite, GSAP ScrollTrigger, dan Lucide React. Konten dari versi HTML awal dipertahankan dalam desain responsif yang terinspirasi buku catatan dan meja kerja.
 
 ## Menjalankan lokal
 
