@@ -1,0 +1,6 @@
+node_modules
+dist
+.DS_Store
+.edge-preview/
+*-preview.png
+*-all.png
